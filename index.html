@@ -6,7 +6,7 @@
 <title>Route Practice: i-download ang app</title>
 <meta name="description" content="Alamin ang daan bago bumiyahe. I-practice ang ruta sa 3D bago ka umalis.">
 <meta property="og:title" content="Route Practice">
-<meta property="og:description" content="Alamin ang daan bago bumiyahe. I-download ang Android app.">
+<meta property="og:description" content="Alamin ang daan bago bumiyahe. Para sa Android at iPhone.">
 <meta property="og:image" content="https://rncds09.github.io/ruta-app/app.jpg">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <style>
@@ -22,7 +22,16 @@ h1 { margin: 26px 0 10px; font-weight: 800; font-size: clamp(38px, 10.5vw, 62px)
 .get { display: inline-block; background: #ffbf1f; color: #1c2024; font-weight: 800; font-size: 24px; line-height: 1.1; text-decoration: none; padding: 22px 30px 18px; border-radius: 16px; }
 .get:hover { background: #ffcd52; }
 a:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+.web { display: inline-block; margin-top: 20px; border: 3px solid #fff; color: #fff; font-weight: 800; font-size: 20px; line-height: 1.1; text-decoration: none; padding: 18px 24px 14px; border-radius: 16px; }
+.web:hover { background: #ffffff22; }
 .about { margin: 14px 0 0; }
+/* on an iPhone the web version comes first */
+.iphone .pick { display: flex; flex-direction: column; align-items: flex-start; }
+.iphone .web { order: -1; margin: 0 0 24px; background: #ffbf1f; border-color: #ffbf1f; color: #1c2024; font-size: 21px; }
+.iphone .how { order: 2; }
+.iphone .how.ios { order: 1; }
+.iphone footer { order: 3; }
+.iphone .get { background: none; color: #fff; padding: 0; font-size: 18px; text-decoration: underline; }
 .phone { width: min(290px, 78vw); margin: 0 auto; border: 10px solid #14171c; border-radius: 40px; overflow: hidden; background: #14171c; box-shadow: 0 26px 50px rgba(5, 12, 40, .4); }
 .phone img { display: block; width: 100%; height: auto; border-radius: 30px; }
 .how { background: #fdfcf7; color: #1c2024; border-radius: 20px; padding: 24px 22px; }
@@ -43,12 +52,15 @@ footer a { color: inherit; }
     <div class="brand"><img src="logo.svg" alt="">Route Practice</div>
     <h1>Alamin ang daan bago bumiyahe.</h1>
     <p class="lead">I-practice ang ruta sa 3D: magmaneho, mag-motor, o maglakad sa mapa ng totoong kalsada bago ka umalis.</p>
+    <div class="pick">
     <a class="get" id="get" href="https://github.com/Rncds09/ruta-app/releases/download/v2.3/RoutePractice-2.3.apk">I-download ang APK</a>
     <p class="about" id="about">Version 2.3, 10 MB. Para sa Android.</p>
+    <a class="web" href="app/">Naka-iPhone? Buksan dito</a>
+    </div>
   </section>
   <div class="phone"><img src="app.jpg" width="540" height="960" alt="Ang app habang nagmamaneho sa Mendez-Tagaytay Road, may karatula ng susunod na liko at asul na linya sa daan"></div>
   <section class="how">
-    <h2>Paano i-install</h2>
+    <h2>Paano i-install sa Android</h2>
     <ol>
       <li>Pindutin ang <b>I-download ang APK</b> at hintaying matapos.</li>
       <li>Buksan ang na-download na file.</li>
@@ -58,9 +70,20 @@ footer a { color: inherit; }
     <p><b>Ayaw mag-download?</b> Kung binuksan mo ito sa Messenger o Facebook, pindutin ang menu sa itaas at piliin ang “Open in browser” o “Open in Chrome”.</p>
     <p><b>May lumang version ka na?</b> I-install lang ito sa ibabaw. Huwag munang i-uninstall ang luma para hindi mawala ang mga naka-save mong biyahe.</p>
   </section>
+  <section class="how ios">
+    <h2>Paano gamitin sa iPhone</h2>
+    <ol>
+      <li>Buksan ang page na ito sa <b>Safari</b>, tapos pindutin ang <b>Naka-iPhone? Buksan dito</b>.</li>
+      <li>Pindutin ang <b>Share</b>. Kung hindi mo makita, nasa loob ito ng tatlong tuldok.</li>
+      <li>Piliin ang <b>Add to Home Screen</b>, tapos <b>Add</b>.</li>
+      <li>Buksan ang Route Practice mula sa Home Screen. Doon ka gumawa ng mga biyahe para hindi mawala.</li>
+    </ol>
+    <p>Walang ida-download. Kailangan ng iOS 16.4 o mas bago. Test version pa ito sa iPhone, kaya sabihan kami kung may mali.</p>
+  </section>
   <footer>Kailangan ng internet para sa mapa. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</footer>
 </main>
 <script>
+if (/iP(hone|ad|od)/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) document.documentElement.classList.add('iphone');
 // Point the button at the newest release. Without an answer, the version written above is used.
 fetch('https://api.github.com/repos/Rncds09/ruta-app/releases/latest').then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => {
   const apk = d.assets.find((a) => a.name.endsWith('.apk'));

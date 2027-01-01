@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Route Practice</title>
+    <meta name="description" content="Practise a real route in 3D before you travel it." />
+    <meta name="theme-color" content="#c4dcee" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Route Practice" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/180.png" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%2300663e'/%3E%3Cpath d='M5 13V6h5' stroke='white' stroke-width='2' fill='none'/%3E%3Cpath d='M9 3l4 3-4 3z' fill='white'/%3E%3C/svg%3E" />
+    <script type="module" crossorigin src="./assets/index-z1EcbxxY.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-M3K0vpEX.css">
+  </head>
+  <body>
+    <canvas id="view" aria-label="3D view of the road"></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="hud" hidden></div>
+    <div id="slow" class="notice slow" hidden role="status">Map is loading slowly</div>
+    <div id="loading" class="overlay" hidden><div class="loading-box" role="status">Loading map</div></div>
+    <div id="menu" hidden></div>
+    <div id="pause" class="overlay" hidden></div>
+    <div id="results" hidden></div>
+    <div class="credits">
+      <a href="https://openfreemap.org" target="_blank" rel="noreferrer">OpenFreeMap</a>
+      <a href="https://www.openmaptiles.org/" target="_blank" rel="noreferrer">&copy; OpenMapTiles</a>
+      Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap</a>.
+      Heights: <a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noreferrer">Terrain Tiles</a> (SRTM, courtesy of the U.S. Geological Survey)
+    </div>
+  </body>
+</html>
