@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Route Practice: i-download ang app</title>
+<meta name="description" content="Alamin ang daan bago bumiyahe. I-practice ang ruta sa 3D bago ka umalis.">
+<meta property="og:title" content="Route Practice">
+<meta property="og:description" content="Alamin ang daan bago bumiyahe. I-download ang Android app.">
+<meta property="og:image" content="https://rncds09.github.io/ruta-app/app.jpg">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: Overpass; font-weight: 600; src: url(overpass-latin-600-normal.woff2) format('woff2'); font-display: swap; }
+@font-face { font-family: Overpass; font-weight: 800; src: url(overpass-latin-800-normal.woff2) format('woff2'); font-display: swap; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #1d4fe0; color: #fff; font: 600 18px/1.45 Overpass, system-ui, sans-serif; }
+main { max-width: 980px; margin: 0 auto; padding: 28px 22px 40px; display: grid; gap: 36px; }
+.brand { display: flex; align-items: center; gap: 14px; font-weight: 800; font-size: 24px; }
+.brand img { width: 56px; height: 56px; }
+h1 { margin: 26px 0 10px; font-weight: 800; font-size: clamp(38px, 10.5vw, 62px); line-height: 1.04; letter-spacing: -1.5px; text-wrap: balance; }
+.lead { margin: 0 0 26px; max-width: 34em; }
+.get { display: inline-block; background: #ffbf1f; color: #1c2024; font-weight: 800; font-size: 24px; line-height: 1.1; text-decoration: none; padding: 22px 30px 18px; border-radius: 16px; }
+.get:hover { background: #ffcd52; }
+a:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+.about { margin: 14px 0 0; }
+.phone { width: min(290px, 78vw); margin: 0 auto; border: 10px solid #14171c; border-radius: 40px; overflow: hidden; background: #14171c; box-shadow: 0 26px 50px rgba(5, 12, 40, .4); }
+.phone img { display: block; width: 100%; height: auto; border-radius: 30px; }
+.how { background: #fdfcf7; color: #1c2024; border-radius: 20px; padding: 24px 22px; }
+h2 { margin: 0 0 12px; font-weight: 800; font-size: 26px; line-height: 1.15; }
+ol { margin: 0; padding-left: 1.3em; display: grid; gap: 10px; }
+.how p { margin: 18px 0 0; }
+footer { font-size: 14px; }
+footer a { color: inherit; }
+@media (min-width: 760px) {
+  main { grid-template-columns: 1fr 300px; align-items: center; padding-top: 48px; }
+  .how, footer { grid-column: 1 / -1; }
+}
+</style>
+</head>
+<body>
+<main>
+  <section>
+    <div class="brand"><img src="logo.svg" alt="">Route Practice</div>
+    <h1>Alamin ang daan bago bumiyahe.</h1>
+    <p class="lead">I-practice ang ruta sa 3D: magmaneho, mag-motor, o maglakad sa mapa ng totoong kalsada bago ka umalis.</p>
+    <a class="get" id="get" href="https://github.com/Rncds09/ruta-app/releases/download/v2.3/RoutePractice-2.3.apk">I-download ang APK</a>
+    <p class="about" id="about">Version 2.3, 10 MB. Para sa Android.</p>
+  </section>
+  <div class="phone"><img src="app.jpg" width="540" height="960" alt="Ang app habang nagmamaneho sa Mendez-Tagaytay Road, may karatula ng susunod na liko at asul na linya sa daan"></div>
+  <section class="how">
+    <h2>Paano i-install</h2>
+    <ol>
+      <li>Pindutin ang <b>I-download ang APK</b> at hintaying matapos.</li>
+      <li>Buksan ang na-download na file.</li>
+      <li>Kapag nagtanong ang phone, payagan ang browser na mag-install ng app. Lumalabas ito sa mga app na hindi galing sa Play Store.</li>
+      <li>Pindutin ang <b>Install</b>, tapos buksan ang Route Practice.</li>
+    </ol>
+    <p><b>Ayaw mag-download?</b> Kung binuksan mo ito sa Messenger o Facebook, pindutin ang menu sa itaas at piliin ang “Open in browser” o “Open in Chrome”.</p>
+    <p><b>May lumang version ka na?</b> I-install lang ito sa ibabaw. Huwag munang i-uninstall ang luma para hindi mawala ang mga naka-save mong biyahe.</p>
+  </section>
+  <footer>Kailangan ng internet para sa mapa. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</footer>
+</main>
+<script>
+// Point the button at the newest release. Without an answer, the version written above is used.
+fetch('https://api.github.com/repos/Rncds09/ruta-app/releases/latest').then((r) => (r.ok ? r.json() : Promise.reject())).then((d) => {
+  const apk = d.assets.find((a) => a.name.endsWith('.apk'));
+  if (!apk || !apk.browser_download_url.startsWith('https://github.com/Rncds09/ruta-app/')) return;
+  document.getElementById('get').href = apk.browser_download_url;
+  document.getElementById('about').textContent = `Version ${d.tag_name.replace(/^v/, '')}, ${Math.round(apk.size / 1e6)} MB. Para sa Android.`;
+}).catch(() => {});
+</script>
+</body>
+</html>
